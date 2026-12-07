@@ -8,7 +8,7 @@ tickets=[{
     "title":"not working",
     "description": "The system stopped working",
     "priority": "LOW",
-    "status": "OPEN"
+    "status": "CLOSED"
 },{
     "id": 2,
     "customer_name": "eli",
@@ -105,5 +105,22 @@ def updating(ticket_id :int,status :str):
                  
                      
 
+@app.delete("/tickets/{ticket_id}" ,status_code=204)
 
+def delete(ticket_id :int):
+        x=None
+        for i in tickets:
+            if i["id"]==ticket_id :
+                x=i
+        if x==None:
+            raise HTTPException(status_code=404, detail={"detail":  "not found"})               
+        
+        if x["status"]=="CLOSED":  
+            tickets.remove(x)
+            return tickets   
+        else:
+             raise HTTPException(status_code=409, detail={"detail":  "not found"})        
+    
+
+  
                     
