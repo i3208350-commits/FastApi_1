@@ -16,4 +16,6 @@ tickets=[{
 
 
 
-print(tickets)
+
+s=sorted(tickets, key=lambda p:p["id"],reverse=True )
+print(s)

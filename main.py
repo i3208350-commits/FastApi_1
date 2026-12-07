@@ -28,8 +28,9 @@ class item(BaseModel):
 
 @app.post("/tickets",status_code=201)
 def opening_call(item:item):
+    s=sorted(tickets, key=lambda p:p["id"],reverse=True )
     ticket = {
-    "id": len(tickets)+1,
+    "id": s[-1]["id"]+1,
     "customer_name": item.customer_name,
     "title": item.title,
     "description": item.description,
@@ -123,4 +124,27 @@ def delete(ticket_id :int):
     
 
   
-                    
+@app.get("/tickets/summary")
+def total():
+    total=len(tickets)
+    open=0
+    closed=0
+    in_progress=0
+    high_priority_active=0
+    for i in tickets:
+        if i["status"]=="OPEN":
+             open+=1
+        if i["status"]=="CLOSED":
+             closed+=1
+        if i["status"]=="IN_PROGRESS":
+             in_progress+=1
+        if i["priority"]=="HIGH": 
+             high_priority_active+=1     
+        return{
+        "total": total,
+        "open": open,
+        "in_progress": in_progress,
+        "closed": closed,
+        "high_priority_active": high_priority_active
+        }
+                   
