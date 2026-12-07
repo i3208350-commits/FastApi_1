@@ -71,5 +71,12 @@ def viewing_filtering(status : str = None,priority : str = None):
         else:
             return tickets
                 
-x=viewing_filtering(priority="Low")
-print(x)
+@app.get ("/tickets{ticket_id}")
+def ticket_id(ticket_id :int):
+    for i in tickets:
+        if i["id"]==ticket_id :
+            return i
+    
+    raise HTTPException(status_code=422, detail={"detail": "Ticket not found"})
+
+
