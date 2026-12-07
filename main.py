@@ -8,14 +8,14 @@ tickets=[{
     "title":"not working",
     "description": "The system stopped working",
     "priority": "LOW",
-    "status": "open"
+    "status": "OPEN"
 },{
     "id": 2,
     "customer_name": "eli",
     "title": "not working",
     "description": "The system stopped working",
     "priority": "LOW",
-    "status": "open"
+    "status": "OPEN"
 }]
 
 class item(BaseModel):
@@ -80,3 +80,30 @@ def ticket_id(ticket_id :int):
     raise HTTPException(status_code=422, detail={"detail": "Ticket not found"})
 
 
+@app.put("/tickets/{ticket_id}/{status}")
+def updating(ticket_id :int,status :str):
+    for i in tickets:
+            if i["id"]==ticket_id:
+                print("ppp")
+                if i["status"]=="OPEN":
+                    if status=="CLOSED" or status== "IN_PROGRESS":
+                        i.update({"status":status})
+                        return i
+                    else:
+                         raise HTTPException(status_code=422, detail={"detail":  "IN_PROGRESS"})
+                if i["status"]=="IN_PROGRESS":
+                    if status=="CLOSED" :
+                            i.update({"status":status})
+                            return i
+                    else:
+                        raise HTTPException(status_code=422, detail={"detail":  "IN_PROGRESS"})
+
+                if i["status"]=="CLOSED ":
+                     raise HTTPException(status_code=422, detail={"detail":  "IN_PROGRESS"})
+            else:
+                 return "not pound"
+                 
+                     
+
+
+                    
